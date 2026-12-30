@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: default-box-release
+  cancel-in-progress: false
+
 jobs:
   android:
     name: Build Android APK
@@ -40,7 +44,7 @@ jobs:
 
   ios:
     name: Build iOS IPA (macOS)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     env:
       HAS_IOS_SIGNING: ${{ secrets.IOS_CERTIFICATE_P12 != '' && secrets.IOS_PROVISION_PROFILE != '' && secrets.IOS_CERTIFICATE_PASSWORD != '' }}
     steps:
