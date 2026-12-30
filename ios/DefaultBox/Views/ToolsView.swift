@@ -99,7 +99,7 @@ private struct TextTools: View {
                 HStack {
                     ForEach(["i", "m", "s"] as [String], id: \.self) { f in
                         Button(f) {
-                            if flags.contains(f) { flags.removeAll { $0 == f } }
+                            if flags.contains(f) { flags.removeAll { String($0) == f } }
                             else { flags.append(f) }
                         }
                         .buttonStyle(.bordered)
