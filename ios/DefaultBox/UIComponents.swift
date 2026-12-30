@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SectionHeader: View {
     let title: String
+    init(_ title: String) { self.title = title }
+    init(title: String) { self.title = title }
     var body: some View {
         HStack {
             Text(title)
@@ -54,7 +56,7 @@ struct MiuixButton: View {
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(primary ? Color(0xFF6655CC) : Color.primary.opacity(0.08),
+                .background(primary ? Color.brand : Color.primary.opacity(0.08),
                             in: Capsule())
                 .foregroundColor(primary ? .white : .primary)
         }
@@ -102,4 +104,8 @@ struct MiuixField: View {
             }
         }
     }
+}
+
+extension Color {
+    static let brand = Color(red: 102.0 / 255.0, green: 85.0 / 255.0, blue: 204.0 / 255.0)
 }

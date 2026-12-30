@@ -94,7 +94,7 @@ struct ModelsView: View {
                             if isSelected {
                                 Text("当前使用").font(.caption2)
                                     .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(Color(0xFF6655CC).opacity(0.16), in: Capsule())
+                                    .background(Color.brand.opacity(0.16), in: Capsule())
                             }
                         }
                         Text("\(p.vendor) · \(model)").font(.caption).foregroundColor(.secondary)
@@ -102,7 +102,7 @@ struct ModelsView: View {
                         Text(p.baseUrl).font(.caption2).foregroundColor(.secondary)
                     }
                     Spacer()
-                    if isSelected { Image(systemName: "checkmark.circle.fill").foregroundColor(Color(0xFF6655CC)) }
+                    if isSelected { Image(systemName: "checkmark.circle.fill").foregroundColor(Color.brand) }
                 }
             }
             .buttonStyle(.plain)

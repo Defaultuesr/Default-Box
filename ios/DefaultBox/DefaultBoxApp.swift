@@ -20,7 +20,7 @@ struct DefaultBoxApp: App {
                 GalleryView()
                     .tabItem { Label("组件", systemImage: "square.grid.2x2") }
             }
-            .tint(Color(0xFF6655CC))
+            .tint(Color.brand)
             .preferredColorScheme(colorScheme)
             .sheet(isPresented: $showSettings) { SettingsView(store: store) }
             .overlay(alignment: .bottom) {

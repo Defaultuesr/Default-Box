@@ -7,7 +7,7 @@ struct GalleryView: View {
     @State private var text = "MIUIX 风格"
     @State private var showAlert = false
     @State private var showSheet = false
-    @State private var color = Color(0xFF6655CC)
+    @State private var color = Color.brand
 
     var body: some View {
         NavigationStack {
@@ -19,7 +19,7 @@ struct GalleryView: View {
                         MiuixButton(title: "主按钮") { showAlert = true }
                         MiuixButton(title: "次按钮", primary: false) { showSheet = true }
                         Spacer()
-                        Image(systemName: "bell.badge.fill").foregroundColor(Color(0xFF6655CC))
+                        Image(systemName: "bell.badge.fill").foregroundColor(Color.brand)
                     }
                     Divider()
                     MiuixToggleRow(title: "Switch", summary: "开关组件", value: $toggle)

@@ -132,7 +132,8 @@ private struct TimeTools: View {
                 }.pickerStyle(.menu)
                 HStack {
                     MiuixButton(title: "格式化") {
-                        result = UtilityTools.formatTimestamp(Int64(ts) ?? 0, unit: unit)
+                        let v = Int64(ts) ?? 0
+                        result = UtilityTools.formatTimestamp(v, unit: unit)
                     }
                     MiuixButton(title: "解析时间", primary: false) {
                         result = ((try? UtilityTools.parseTime(ts)).map { "解析结果（毫秒）: \($0)" }) ?? "解析失败"
@@ -150,7 +151,7 @@ private struct TimeTools: View {
 
 private struct ColorTools: View {
     @State private var hex = "#6655CC"
-    @State private var color = Color(0xFF6655CC)
+    @State private var color = Color.brand
     @State private var r: Double = 102
     @State private var g: Double = 85
     @State private var b: Double = 204
@@ -187,7 +188,7 @@ private struct ColorTools: View {
     private func parseHex() {
         guard let rgb = try? UtilityTools.hexToRgb(hex) else { return }
         r = Double(rgb.0); g = Double(rgb.1); b = Double(rgb.2)
-        color = Color(red: rgb.0 / 255, green: rgb.1 / 255, blue: rgb.2 / 255)
+        color = Color(red: Double(rgb.0) / 255.0, green: Double(rgb.1) / 255.0, blue: Double(rgb.2) / 255.0)
     }
 
     private func syncFromRGB() {
@@ -200,7 +201,7 @@ private struct NetworkTools: View {
     @State private var host = "api.deepseek.com"
     @State private var url = "https://text.pollinations.ai/openai"
     @State private var method = "GET"
-    @State private var body = ""
+    @State private var requestBody = ""
     @State private var output = ""
     @State private var busy = false
 
@@ -224,11 +225,11 @@ private struct NetworkTools: View {
                 Picker("方法", selection: $method) {
                     Text("GET").tag("GET"); Text("POST").tag("POST")
                 }.pickerStyle(.segmented)
-                if method == "POST" { MiuixField(label: "JSON Body", value: $body) }
+                if method == "POST" { MiuixField(label: "JSON Body", value: $requestBody) }
                 MiuixButton(title: busy ? "请求中…" : "发送 \(method)") {
                     busy = true
                     Task {
-                        output = (try? await UtilityTools.httpProbe(url: url, method: method, body: body)) ?? "请求失败"
+                        output = (try? await UtilityTools.httpProbe(url: url, method: method, body: requestBody)) ?? "请求失败"
                         busy = false
                     }
                 }
@@ -241,7 +242,10 @@ private struct NetworkTools: View {
 private struct DeviceTools: View {
     @State private var password = ""
     @State private var length = 16.0
-    @State private var upper = true, lower = true, digits = true, symbols = true
+    @State private var upper = true
+    @State private var lower = true
+    @State private var digits = true
+    @State private var symbols = true
 
     var body: some View {
         ScrollView {

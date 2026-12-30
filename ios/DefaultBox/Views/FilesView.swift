@@ -59,7 +59,7 @@ struct FilesView: View {
             HStack {
                 Image(systemName: icon(for: item))
                     .font(.title3)
-                    .foregroundColor(Color(0xFF6655CC))
+                    .foregroundColor(Color.brand)
                 VStack(alignment: .leading) {
                     Text(item.name).font(.subheadline.weight(.medium)).lineLimit(1)
                     Text("\(FileAccess.formatBytes(item.size)) · \(item.mime)")
@@ -100,14 +100,14 @@ struct FilesView: View {
                     }
                     HStack {
                         MiuixButton(title: "发给 AI 分析") { sendToChat(item); selected = nil }
-                        MiuixButton(title: "打开系统分享", primary: false) {
+                        MiuixButton(title: "打开系统分享", action: {
                             if let data = try? Data(contentsOf: item.url) {
                                 let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(item.name)
                                 try? data.write(to: tmp)
                                 let vc = UIActivityViewController(activityItems: [tmp], applicationActivities: nil)
                                 UIApplication.shared.topViewController?.present(vc, animated: true)
                             }
-                        }
+                        }, primary: false)
                     }
                 }
                 .padding()

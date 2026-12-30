@@ -48,7 +48,7 @@ struct ChatView: View {
                             VStack(spacing: 10) {
                                 Image(systemName: "sparkles.rectangle.stack")
                                     .font(.system(size: 46))
-                                    .foregroundColor(Color(0xFF6655CC))
+                                    .foregroundColor(Color.brand)
                                 Text("Default Box").font(.title2.bold())
                                 Text("14 家免费 AI · 自定义接口 · 本地文件分析")
                                     .font(.subheadline).foregroundColor(.secondary)
@@ -101,7 +101,7 @@ struct ChatView: View {
                 } else {
                     Button(action: { Task { await send() } }) {
                         Image(systemName: "paperplane.circle.fill")
-                            .font(.title2).foregroundColor(Color(0xFF6655CC))
+                            .font(.title2).foregroundColor(Color.brand)
                     }.buttonStyle(.plain)
                 }
             }
@@ -141,7 +141,7 @@ struct ChatView: View {
             }
             .padding(11)
             .background(
-                (isUser ? Color(0xFF6655CC).opacity(0.15) : Color.primary.opacity(0.06)),
+                (isUser ? Color.brand.opacity(0.15) : Color.primary.opacity(0.06)),
                 in: RoundedRectangle(cornerRadius: 14, style: .continuous)
             )
             if !isUser { Spacer(minLength: 36) }
