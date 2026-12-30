@@ -50,6 +50,11 @@ struct MiuixButton: View {
     let title: String
     let action: () -> Void
     var primary: Bool = true
+    init(title: String, primary: Bool = true, action: @escaping () -> Void) {
+        self.title = title
+        self.primary = primary
+        self.action = action
+    }
     var body: some View {
         Button(action: action) {
             Text(title)

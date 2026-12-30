@@ -85,7 +85,7 @@ private struct TextTools: View {
             MiuixCard {
                 MiuixField(label: "正则表达式", value: $pattern, singleLine: true)
                 HStack {
-                    ForEach(["i", "m", "s"], id: \.self) { f in
+                    ForEach(["i", "m", "s"] as [String], id: \.self) { f in
                         Button(f) {
                             if flags.contains(f) { flags.removeAll { $0 == f } }
                             else { flags.append(f) }
@@ -120,7 +120,7 @@ private struct TextTools: View {
 private struct TimeTools: View {
     @State private var ts = String(Int(Date().timeIntervalSince1970 * 1000))
     @State private var unit = "自动"
-    @State private var result = UtilityTools.formatTimestamp(Int(Date().timeIntervalSince1970 * 1000))
+    @State private var result = UtilityTools.formatTimestamp(Int64(Date().timeIntervalSince1970 * 1000))
 
     var body: some View {
         ScrollView {
