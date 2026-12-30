@@ -1,0 +1,10 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+.DS_Store
+ios/DefaultBox.xcodeproj/
+ios/DefaultBox.ipa
+ios/build/
