@@ -142,6 +142,8 @@ jobs:
     needs: [android, ios]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -156,6 +158,11 @@ jobs:
         run: |
           APK=$(find dist/android-apk -name '*.apk' | head -1)
           IPA=$(find dist/ios-ipa -name '*.ipa' | head -1)
-          gh release view "$TAG" >/dev/null 2>&1 || \
-            gh release create "$TAG" --title "Default Box $TAG" --generate-notes
-          gh release upload "$TAG" "$APK" "$IPA" --clobber
+          cp "$APK" "DefaultBox-${TAG}-android.apk"
+          cp "$IPA" "DefaultBox-${TAG}-ios.ipa"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Default Box $TAG" --generate-notes
+          gh release upload "$TAG" \
+            "DefaultBox-${TAG}-android.apk" \
+            "DefaultBox-${TAG}-ios.ipa" \
+            --repo "$GITHUB_REPOSITORY" --clobber
