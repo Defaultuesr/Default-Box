@@ -74,13 +74,25 @@ private struct TextTools: View {
 
     var body: some View {
         ScrollView {
+            statsSection
+            regexSection
+            jsonSection
+        }
+    }
+
+    private var statsSection: some View {
+        VStack {
             SectionHeader("文本统计 / 哈希")
             MiuixCard {
                 MiuixField(label: "待分析文本", value: $input)
                 MiuixButton(title: "统计") { result = UtilityTools.textStats(input) }
             }
             if !result.isEmpty { ResultCard(title: "统计结果", value: result) }
+        }
+    }
 
+    private var regexSection: some View {
+        VStack {
             SectionHeader("正则表达式")
             MiuixCard {
                 MiuixField(label: "正则表达式", value: $pattern, singleLine: true)
@@ -99,7 +111,11 @@ private struct TextTools: View {
                     }
                 }
             }
+        }
+    }
 
+    private var jsonSection: some View {
+        VStack {
             SectionHeader("JSON 格式化")
             MiuixCard {
                 MiuixField(label: "JSON 文本", value: $json)

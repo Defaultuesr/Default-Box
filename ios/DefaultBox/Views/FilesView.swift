@@ -100,14 +100,14 @@ struct FilesView: View {
                     }
                     HStack {
                         MiuixButton(title: "发给 AI 分析") { sendToChat(item); selected = nil }
-                        MiuixButton(title: "打开系统分享", action: {
+                        MiuixButton(title: "打开系统分享", primary: false) {
                             if let data = try? Data(contentsOf: item.url) {
                                 let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(item.name)
                                 try? data.write(to: tmp)
                                 let vc = UIActivityViewController(activityItems: [tmp], applicationActivities: nil)
                                 UIApplication.shared.topViewController?.present(vc, animated: true)
                             }
-                        }, primary: false)
+                        }
                     }
                 }
                 .padding()
