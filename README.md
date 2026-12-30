@@ -37,8 +37,8 @@ Linux 环境无法编译 iOS，因此 IPA 由 GitHub Actions 的 macOS 运行器
 1. 推送代码并点击 Actions → **Build Release (APK + IPA)** → **Run workflow**；或推送 `v*` 标签自动触发。
 2. Workflow 会：
    - `ubuntu-latest` 构建 Android Release APK；
-   - `macos-latest` 使用 `xcodegen` 生成工程并执行 `xcodebuild archive`，产出 `DefaultBox.ipa`；
-   - 将两个安装包上传到同一个 GitHub Release。
+   - `macos-15-intel` 使用 `xcodegen` 生成工程并执行 `xcodebuild archive`，产出 `DefaultBox.ipa`；
+   - 将两个安装包以 `DefaultBox-v1.0.0-android.apk` / `DefaultBox-v1.0.0-ios.ipa` 名称上传到同一个 GitHub Release。
 
 **真机安装所需的 Apple 签名（可选）**  
 未配置签名密钥时，Actions 会产出**未签名 IPA**（可用于重签名分发）。如需可直接安装到真机的 IPA，请在仓库 **Settings → Secrets and variables → Actions** 中添加：
@@ -54,7 +54,7 @@ Linux 环境无法编译 iOS，因此 IPA 由 GitHub Actions 的 macOS 运行器
 
 ## 下载
 
-前往 [Releases](../../releases) 下载 `Default Box` 的 APK 与 IPA。
+前往 [Releases](https://github.com/Defaultuesr/Default-Box/releases/tag/v1.0.0) 下载 `DefaultBox-v1.0.0-android.apk` 与 `DefaultBox-v1.0.0-ios.ipa`。
 
 ## 许可
 
