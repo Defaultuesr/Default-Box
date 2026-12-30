@@ -55,6 +55,3 @@ enum FileAccess {
     }
 }
 
-private extension NSObject {
-    func also(_ block: (Self) -> Void) { block(self) }
-}

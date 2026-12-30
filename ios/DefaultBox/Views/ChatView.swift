@@ -31,7 +31,10 @@ struct ChatView: View {
                 }
                 .buttonStyle(.plain)
                 Spacer()
-                Button { showExport = true } label: { Image(systemName: "square.and.arrow.up") }
+                Button {
+                    exportedText = buildExportText()
+                    showExport = true
+                } label: { Image(systemName: "square.and.arrow.up") }
                 Button { showClearConfirm = true } label: { Image(systemName: "trash") }
                 Button(action: onOpenSettings) { Image(systemName: "gearshape") }
             }
@@ -186,6 +189,15 @@ struct ChatView: View {
         }
     }
 
+    private func buildExportText() -> String {
+        var md = "# Default Box 对话记录\n\n模型：\(provider.name) / \(model)\n\n"
+        for m in store.messages {
+            let role = m.role == "user" ? "用户" : (m.role == "assistant" ? "助手" : "系统")
+            md += "## \(role)\n\n\(m.content)\n\n---\n\n"
+        }
+        return md
+    }
+
     private func handleFile(_ result: Result<[URL], Error>) {
         guard let url = (try? result.get())?.first else { return }
         guard url.startAccessingSecurityScopedResource() else {
@@ -236,6 +248,7 @@ struct ChatView: View {
                 ) {
                     acc += delta
                     store.messages[idx].content = acc
+                    store.objectWillChange.send()
                 }
                 if acc.isEmpty {
                     store.messages[idx].content = "（模型返回空内容，请检查模型名称或额度）"
@@ -250,6 +263,7 @@ struct ChatView: View {
         } catch {
             store.messages[idx].content = "请求失败：\(error.localizedDescription)\n\n可在「模型」页检查 Key、模型名称、网络或自定义接口。"
             store.messages[idx].error = true
+            store.objectWillChange.send()
         }
         store.save()
         generating = false

@@ -101,8 +101,14 @@ fun FilesScreen(prefs: Prefs, onSendToChat: () -> Unit) {
         }
     }
 
-    val pickDir = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
+    val mediaPermissions = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        if (results.values.any { it }) loadFiles(source)
+        else SnackbarBus.show("未授予媒体权限，可使用「选择目录」或「应用文件」访问本地文件")
+    }
+
+    val pickDir = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->        if (uri != null) {
             treeUri = uri
             prefs.treeUri = uri.toString()
             try {
@@ -118,7 +124,27 @@ fun FilesScreen(prefs: Prefs, onSendToChat: () -> Unit) {
         }
     }
 
-    androidx.compose.runtime.LaunchedEffect(source, treeUri, subPath) { loadFiles(source) }
+    androidx.compose.runtime.LaunchedEffect(source, treeUri, subPath) {
+        if (source in 0..4) {
+            val needed = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                arrayOf(
+                    android.Manifest.permission.READ_MEDIA_IMAGES,
+                    android.Manifest.permission.READ_MEDIA_VIDEO,
+                    android.Manifest.permission.READ_MEDIA_AUDIO,
+                )
+            } else {
+                arrayOf(android.Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            val missing = needed.filter {
+                androidx.core.content.ContextCompat.checkSelfPermission(context, it) !=
+                    android.content.pm.PackageManager.PERMISSION_GRANTED
+            }
+            if (missing.isNotEmpty()) mediaPermissions.launch(missing.toTypedArray())
+            else loadFiles(source)
+        } else {
+            loadFiles(source)
+        }
+    }
 
     fun refreshDetail(item: LocalFileItem) {
         detail = item
